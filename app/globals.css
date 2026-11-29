@@ -217,3 +217,17 @@ address{font-style:normal;margin-bottom:16px}
 /* answer-first box (AEO/GEO) */
 .qa{border-left:4px solid var(--brand,#c8a24a);background:rgba(200,162,74,.10);padding:12px 16px;border-radius:8px;margin:14px 0 18px}
 .qa p{margin:0;line-height:1.6}
+
+/* collapsible blocks (shorter pages, text stays in HTML) */
+.fold{border:1px solid rgba(128,128,128,.28);border-radius:12px;margin:14px 0;padding:0 16px}
+.fold>summary{cursor:pointer;list-style:none;padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0;font-size:1.12rem;line-height:1.35}
+.fold>summary::after{content:"+";font-size:1.5rem;line-height:1;flex:none}
+.fold[open]>summary::after{content:"\2212"}
+.fold>.foldbody{padding-bottom:16px}
+
+/* store-style category bar */
+.catbar{margin:6px 0 18px}
+.catbar .chips{display:flex;gap:8px;flex-wrap:wrap}
+.catbar .chip.on{background:var(--brand,#c8a24a);color:#111;border-color:transparent}

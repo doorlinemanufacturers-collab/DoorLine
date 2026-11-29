@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import QuickAnswer from '@/components/QuickAnswer';
 import RelatedLinks from '@/components/RelatedLinks';
+import Fold from '@/components/Fold';
+import CategoryBar from '@/components/CategoryBar';
 import { relatedGroups, makeLinker, guideGroups } from '@/lib/linkMap';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/lib/store';
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }) {
   const { c, cat } = await find(params.slug);
   if (!cat) return { title: 'Page not found' };
   const p = categoryPage(cat, c.site);
-  return { title: { absolute: p.title }, description: p.description, alternates: { canonical: `/collections/${params.slug}` }, openGraph: { title: p.title, description: p.description, url: `/collections/${params.slug}`, images: ['/images/logo.png'] } };
+  return { title: { absolute: p.title }, description: p.description, alternates: { canonical: /hinge/i.test(params.slug) ? '/door-hinges' : `/collections/${params.slug}` }, openGraph: { title: p.title, description: p.description, url: `/collections/${params.slug}`, images: ['/images/logo.png'] } };
 }
 
 export default async function Collection({ params }) {
@@ -40,6 +42,7 @@ export default async function Collection({ params }) {
       <section className="section">
         <div className="container">
           <p className="crumb"><Link href="/">Home</Link> / <Link href="/aluminum-handles">Aluminum Handles</Link> / {cat}</p>
+          <CategoryBar />
           <h1 className="h1s">{p.h1}</h1>
           <QuickAnswer>{`${cat} from DoorLine Manufacturers: aluminium ${cat.toLowerCase()} made in Lahore, Pakistan and sold wholesale across Pakistan. Send the model, colour and quantity on WhatsApp to get today's factory rate.`}</QuickAnswer>
           <Badges items={c.badges} />
@@ -50,7 +53,7 @@ export default async function Collection({ params }) {
       </section>
       <section className="section alt">
         <div className="container narrow">
-          {p.sections.map((s, i) => (<Reveal key={i} className="seoblock"><h2>{s.h}</h2><p className="pre">{s.t}</p></Reveal>))}
+          {p.sections.map((s, i) => (i < 1 ? <Reveal key={i} className="seoblock"><h2>{s.h}</h2><p className="pre">{s.t}</p></Reveal> : <Fold key={i} title={s.h}><p className="pre">{s.t}</p></Fold>))}
           <h2>Frequently Asked Questions</h2>
           <FAQ faqs={p.faqs} />
         </div>

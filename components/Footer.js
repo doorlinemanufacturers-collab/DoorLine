@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import ContactLines from './ContactLines';
 import PopularSearches from './PopularSearches';
+import PopularProducts from './PopularProducts';
 import { withCoreChips } from '@/lib/linkMap';
 
 export default function Footer({ site, popular = [] }) {
@@ -19,7 +20,7 @@ export default function Footer({ site, popular = [] }) {
         </div>
         <address><ContactLines site={site} /></address>
       </div>
-      <div className="container footpop"><PopularSearches items={withCoreChips(popular)} /></div>
+      <div className="container footpop"><PopularSearches items={withCoreChips(popular)} /><PopularProducts /></div>
       <div className="container footmapwrap">
         <iframe title={`${site.name} factory location, Lahore, Pakistan`} src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery || site.address)}&output=embed`} loading="lazy" className="footmap" referrerPolicy="no-referrer-when-downgrade" />
       </div>

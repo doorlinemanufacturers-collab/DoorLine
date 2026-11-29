@@ -79,6 +79,33 @@ export default function Admin() {
   };
   const doSaveServices = () => { const next = { ...c, services: c.services.map(finSvc) }; setC(next); save(next); };
   const doSaveGuides = () => { const next = { ...c, guides: (c.guides || []).map((g) => ({ ...g, slug: slugify(g.slug || g.title) })) }; setC(next); save(next); };
+  const today = () => new Date().toISOString().slice(0, 10);
+  const upBlog = (i, key, v) => { up(['blogs', i, key], v); up(['blogs', i, 'updated'], today()); };
+  const doSaveBlogs = () => {
+    const used = new Set();
+    const blogs = (c.blogs || []).map((b) => {
+      let slug = slugify(b.slug || b.title) || 'post'; const base = slug; let n = 2;
+      while (used.has(slug)) slug = `${base}-${n++}`;
+      used.add(slug);
+      return { ...b, slug, date: b.date || today(), updated: b.updated || b.date || today() };
+    });
+    const next = { ...c, blogs }; setC(next); save(next);
+  };
+  const blogChecks = (b) => {
+    const text = `${b.title || ''} ${b.description || ''} ${b.body || ''}`;
+    const words = String(b.body || '').trim().split(/\s+/).filter(Boolean).length;
+    const t = (b.metaTitle || b.title || '').length; const d = (b.description || '').length;
+    return [
+      [t > 0 && t <= 60, `Title ${t}/60 letters`],
+      [d >= 70 && d <= 155, `Summary ${d}/155 letters (70 to 155 is best)`],
+      [words >= 500, `${words} words (500 or more is best)`],
+      [(String(b.body || '').match(/^## /gm) || []).length >= 2, 'At least 2 headings (## Heading)'],
+      [/lahore,\s*pakistan/i.test(text), 'Lahore, Pakistan is written'],
+      [/manufacturer/i.test(text), 'Manufacturer is written'],
+      [!!b.image, 'Cover picture added'],
+      [!!(b.imageAlt || b.title), 'Picture description added'],
+    ];
+  };
   const finSvc = (x) => ({ ...x, slug: slugify(x.slug || x.title) });
 
   const upload = async (i, file) => {
@@ -135,6 +162,15 @@ export default function Admin() {
     up(['services', i, 'image'], j.url); setMsg((j.storage === 'blob' ? 'Image uploaded to Blob storage. Now click Save Changes.' : 'Blob is not connected, so the image was saved in backup storage. Now click Save Changes.'));
   };
 
+  const uploadBlog = async (i, file) => {
+    if (!file) return; setMsg('Uploading...'); setErr('');
+    const fd = new FormData(); fd.append('file', await compress(file));
+    const r = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+    const j = await r.json();
+    if (!r.ok) { setMsg(''); return setErr(j.error); }
+    up(['blogs', i, 'image'], j.url); setMsg('Picture uploaded. Now click Save Changes.');
+  };
+
   const compress = (file) => new Promise((resolve) => {
     const img = new window.Image();
     const u = URL.createObjectURL(file);
@@ -189,7 +225,7 @@ export default function Admin() {
     );
   }
 
-  const tabs = [['general', 'Contact & Info'], ['hero', 'Hero & About'], ['why', 'Why Us'], ['seo', 'Home SEO Text'], ['services', `Services (${c.services.length})`], ['guides', `Guides (${(c.guides || []).length})`], ['leads', 'Inquiries'], ['products', `Products (${c.products.length})`], ['faqs', `FAQs (${c.faqs.length})`]];
+  const tabs = [['general', 'Contact & Info'], ['hero', 'Hero & About'], ['why', 'Why Us'], ['seo', 'Home SEO Text'], ['services', `Services (${c.services.length})`], ['guides', `Guides (${(c.guides || []).length})`], ['blogs', `Blog (${(c.blogs || []).length})`], ['leads', 'Inquiries'], ['products', `Products (${c.products.length})`], ['faqs', `FAQs (${c.faqs.length})`]];
   return (
     <div className="adm">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -198,6 +234,39 @@ export default function Admin() {
       </div>
       {!storage && <p className="err">⚠️ Storage is not connected, so changes cannot be saved yet. In Vercel open your project, then the Storage tab, create an Upstash Redis (KV) database, connect it to this project and redeploy. See the README for details.</p>}
       <div className="tabs">{tabs.map(([k, l]) => <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{l}</button>)}</div>
+
+      {tab === 'blogs' && (
+        <>
+          <p className="muted" style={{ marginBottom: 10 }}>Add a blog post in 4 steps: 1) click Add Blog Post, 2) write the Title and the Article text, 3) add a Cover picture, 4) click Save Changes. Slug, dates and Google title are made for you. In the article text start a line with ## for a heading and leave a blank line between paragraphs.</p>
+          <p><button className="btn btn-sm" onClick={() => { setC({ ...c, blogs: [{ slug: '', title: 'New Blog Post', description: '', body: '', image: '', imageAlt: '', faqText: '', category: '', date: today(), updated: today(), published: true }, ...(c.blogs || [])] }); setOpen(0); }}>+ Add Blog Post</button></p>
+          {(c.blogs || []).map((b, i) => (
+            <div className="panel" key={i}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', cursor: 'pointer' }} onClick={() => setOpen(open === i ? null : i)}><strong>{b.title}{b.published === false ? ' (draft)' : ''}</strong><span>{open === i ? '▲' : '▼'}</span></div>
+              {open === i && (
+                <>
+                  <Field label="Title" value={b.title} onChange={(v) => upBlog(i, 'title', v)} />
+                  <label>Cover picture</label>
+                  <Thumb src={b.image} />
+                  <input type="file" accept="image/*" onChange={(e) => uploadBlog(i, e.target.files[0])} />
+                  <Field label="Picture description (what is in the picture, for Google)" value={b.imageAlt} onChange={(v) => upBlog(i, 'imageAlt', v)} />
+                  <Field label={`Short summary: shown under the title and on Google (70 to 155 letters, now ${(b.description || '').length})`} area value={b.description} onChange={(v) => upBlog(i, 'description', v)} />
+                  <Field label="Article text" area rows={16} value={b.body} onChange={(v) => upBlog(i, 'body', v)} />
+                  <Field label="Questions and answers (optional). Write Q: question on one line and A: answer on the next line. Repeat for each question." area rows={5} value={b.faqText} onChange={(v) => upBlog(i, 'faqText', v)} />
+                  <Field label="Category (optional, for example Glass Door Handles)" value={b.category} onChange={(v) => upBlog(i, 'category', v)} />
+                  <Field label="Google title (optional, max 60 letters. Empty = the Title is used)" value={b.metaTitle} onChange={(v) => upBlog(i, 'metaTitle', v)} />
+                  <Field label="URL slug (leave empty to make it automatically)" value={b.slug} onChange={(v) => up(['blogs', i, 'slug'], v)} />
+                  <Field label="Publish date (YYYY-MM-DD)" value={b.date} onChange={(v) => up(['blogs', i, 'date'], v)} />
+                  <p style={{ marginTop: 10 }}><label style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}><input type="checkbox" checked={b.published !== false} onChange={(e) => up(['blogs', i, 'published'], e.target.checked)} /> Published (untick to keep it as a draft)</label></p>
+                  <p className="muted" style={{ marginTop: 10 }}><strong>SEO check:</strong></p>
+                  <ul className="ticks">{blogChecks(b).map(([ok, t]) => <li key={t}>{ok ? '✅' : '⚠️'} {t}</li>)}</ul>
+                  <p style={{ marginTop: 10 }}>{b.slug && <a href={`/blog/${b.slug}`} target="_blank" rel="noopener noreferrer">View live page</a>}</p>
+                  <p style={{ marginTop: 10 }}><button className="btn btn-sm danger" onClick={() => { if (confirm('Delete this blog post?')) setC({ ...c, blogs: c.blogs.filter((_, z) => z !== i) }); }}>Delete Blog Post</button></p>
+                </>
+              )}
+            </div>
+          ))}
+        </>
+      )}
 
       {tab === 'guides' && (
         <>
@@ -430,7 +499,7 @@ export default function Admin() {
       )}
 
       <div className="bar">
-        <button className="btn" disabled={busy} onClick={tab === 'products' ? doSaveProducts : tab === 'services' ? doSaveServices : tab === 'guides' ? doSaveGuides : save}>{busy ? 'Saving...' : 'Save Changes'}</button>
+        <button className="btn" disabled={busy} onClick={tab === 'products' ? doSaveProducts : tab === 'services' ? doSaveServices : tab === 'guides' ? doSaveGuides : tab === 'blogs' ? doSaveBlogs : save}>{busy ? 'Saving...' : 'Save Changes'}</button>
         {msg && <span className="ok">{msg}</span>}{err && <span className="err">{err}</span>}
       </div>
     </div>

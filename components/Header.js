@@ -18,9 +18,9 @@ export default function Header({ site, categories, services = [] }) {
         </Link>
         <nav className="desknav" aria-label="Main">
           <Link href="/glass-door-handles">Glass Door Handles</Link>
-          <Link href="/aluminum-handles">Aluminum Handles</Link>
-          {categories.includes('Door Handles') && <Link href={`/collections/${catSlug('Door Handles')}`}>Door Handles</Link>}
-          <Link href="/aluminum-hardware">Aluminum Hardware</Link>
+          <Link href="/door-handles">Door Handles</Link>
+          <Link href="/steel-handles">Steel Handles</Link>
+          <Link href="/door-hinges">Door Hinges</Link>
           {services.map((x) => <Link key={x.slug} href={`/services/${x.slug}`}>{/anodiz/i.test(x.title) ? 'Anodizing' : /plating/i.test(x.title) ? 'Electroplating' : x.title}</Link>)}
           <Link href="/guides">Guides</Link>
           <Link href="/contact">Contact Us</Link>
@@ -49,10 +49,13 @@ export default function Header({ site, categories, services = [] }) {
           </div>
         )}
         <Link href="/glass-door-handles" onClick={close}>Glass Door Handles</Link>
+        <Link href="/door-handles" onClick={close}>Door Handles</Link>
+        <Link href="/door-hinges" onClick={close}>Door Hinges</Link>
         <Link href="/steel-handles" onClick={close}>Steel Handles</Link>
         <Link href="/aluminum-hardware" onClick={close}>Aluminum Hardware</Link>
         <Link href="/aluminium-handles-manufacturer/pakistan" onClick={close}>Aluminium Handles Manufacturer in Pakistan</Link>
         <Link href="/guides" onClick={close}>Buying Guides</Link>
+        <Link href="/blog" onClick={close}>Blog</Link>
         <Link href="/delivery-across-pakistan" onClick={close}>Delivery Across Pakistan</Link>
         <Link href="/about" onClick={close}>About Us</Link>
         <Link href="/faq" onClick={close}>FAQ - Wholesale Buyers</Link>

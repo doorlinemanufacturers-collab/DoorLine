@@ -40,7 +40,7 @@ export default async function ProductPage({ params }) {
   const base = siteUrl();
   const img = p.image.startsWith('http') ? p.image : `${base}${p.image}`;
   const same = c.products.filter((x) => x.slug !== p.slug && x.category === p.category);
-  const related = [...same, ...c.products.filter((x) => x.slug !== p.slug && x.category !== p.category)].slice(0, 4);
+  const related = [...same, ...c.products.filter((x) => x.slug !== p.slug && x.category !== p.category)].slice(0, 6);
   const colorList = String(p.colors || '').split(',').map((x) => x.trim()).filter(Boolean);
   const gmap = { 'Door Handles': ['how-to-choose-aluminium-door-handle-size', 'types-of-aluminium-handles-and-where-to-use-them'], 'Cabinet Handles': ['aluminium-cabinet-handle-hole-spacing-guide', 'types-of-aluminium-handles-and-where-to-use-them'], 'Window Locks': ['types-of-aluminium-handles-and-where-to-use-them'], Hinges: ['types-of-aluminium-handles-and-where-to-use-them'] };
   const relGuides = (c.guides || []).filter((g) => [...(gmap[p.category] || []), 'anodized-vs-powder-coated-aluminium-handles'].includes(g.slug));
@@ -95,7 +95,7 @@ export default async function ProductPage({ params }) {
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
     </section>
-    <RelatedLinks groups={relatedGroups(`/products/${p.slug}`, ['finishing','manufacturer','hardware'])} />
+    <RelatedLinks groups={relatedGroups(`/products/${p.slug}`, ['handles','hardware','finishing','manufacturer'])} />
     </>
   );
 }

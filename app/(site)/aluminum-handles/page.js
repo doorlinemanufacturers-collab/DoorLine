@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import QuickAnswer from '@/components/QuickAnswer';
 import RelatedLinks from '@/components/RelatedLinks';
+import CategoryBar from '@/components/CategoryBar';
 import { relatedGroups, makeLinker, guideGroups, catsOf } from '@/lib/linkMap';
 import { getContent } from '@/lib/store';
 import { siteUrl, waLink, jsonLd } from '@/lib/site';
@@ -47,6 +48,7 @@ export default async function AluminumHandles() {
       <section className="section">
         <div className="container">
           <Crumbs items={[{ name: 'Aluminum Handles' }]} />
+          <CategoryBar />
           <h1 className="h1s">Aluminum Handles & Aluminum Door Handles in Pakistan, Lahore</h1>
           <QuickAnswer>Aluminium handles are door, cabinet and window handles made from aluminium. They are light, resist rust and come in anodized and powder coated finishes. DoorLine Manufacturers makes them in Lahore, Pakistan and sells them wholesale across Pakistan at factory rates.</QuickAnswer>
           <Badges items={c.badges} />

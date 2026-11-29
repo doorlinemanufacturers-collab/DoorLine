@@ -1,5 +1,6 @@
 import { getLocalGallery } from '@/lib/localGallery';
 import QuickAnswer from '@/components/QuickAnswer';
+import Fold from '@/components/Fold';
 import RelatedLinks from '@/components/RelatedLinks';
 import { relatedGroups, makeLinker, guideGroups, catsOf } from '@/lib/linkMap';
 import LocationBlock from '@/components/LocationBlock';
@@ -92,9 +93,9 @@ export default async function Home() {
       <Band n="1" title="Our Company" sub="Who we are, our vision, mission and promise" />
       <section id="company" className="sec sec-co">
         <div className="container">
+          <Fold title={about.title}>
           <div className="cogrid">
             <Reveal>
-              <h2>{about.title}</h2>
               {String(about.text || '').split(/\n\s*\n/).map((t, i) => <p key={i} className="pre">{t}</p>)}
               <div className="row"><Link className="btn" href="/about">More About Us</Link><Link className="btn btn-outline" href="/contact">Contact Us</Link></div>
             </Reveal>
@@ -115,6 +116,7 @@ export default async function Home() {
           <div className="fgrid">
             {why.map((w, i) => (<Reveal key={i} delay={i * 80} className="fcard"><span className="fic" aria-hidden="true">{WHY_ICON[i % WHY_ICON.length]}</span><h3>{w.title}</h3><p>{w.text}</p></Reveal>))}
           </div>
+          </Fold>
         </div>
       </section>
 
@@ -140,7 +142,7 @@ export default async function Home() {
             <p className="center"><Link className="btn" href="/glass-door-handles">See Glass Door Handles</Link> <Link className="btn btn-outline" href="/steel-handles">Steel Handles</Link></p>
           </div>
 
-          <h2 className="subh">Aluminium Door Handles Price in Pakistan</h2>
+          <Fold title="Aluminium Door Handles Price in Pakistan">
           <div className="narrow">
             <p className="pre">The price of aluminium door handles in Pakistan depends on the model, size, finish and the quantity you order. We share the current wholesale rate list on WhatsApp, so you always get today&apos;s factory price with no middleman.</p>
             <ul className="ticks">
@@ -152,13 +154,15 @@ export default async function Home() {
             <p className="center"><a className="btn" href={waLink(site.whatsapp, ORDER_MSG)} target="_blank" rel="noopener noreferrer">Get Today&apos;s Price on WhatsApp</a></p>
           </div>
 
-          <h2 className="subh">Aluminium Handles Wholesale Market Lahore, Pakistan: Buy Direct From the Factory</h2>
+          </Fold>
+          <Fold title="Aluminium Handles Wholesale Market Lahore, Pakistan: Buy Direct From the Factory">
           <div className="narrow">
             <p className="pre">Hardware shops, dealers and fabricators in Lahore, Pakistan and other cities buy aluminium handles from DoorLine at factory rates, because we are the manufacturer and not a trader. Our factory is at {site.address}. We are open {site.hours}. Message us on WhatsApp first so we can confirm that your models and colours are available.</p>
             <div className="row"><a className="btn btn-outline" href="/map" target="_blank" rel="noopener noreferrer">Find Our Factory on Google Maps</a><Link className="btn btn-outline" href="/aluminium-handles-manufacturer/lahore">Handles Manufacturer in Lahore, Pakistan</Link></div>
           </div>
 
-          <h2 className="subh">Anodizing Factory in Lahore, Pakistan: Anodizing & Electroplating Services</h2>
+          </Fold>
+          <Fold title="Anodizing Factory in Lahore, Pakistan: Anodizing & Electroplating Services">
           <p className="pre narrow">DoorLine runs its own anodizing and electroplating work in Lahore, Pakistan. We finish our aluminium handles and also take job work from fabricators and factories across Pakistan, in gold, bronze, brown, silver and black. Send a sample and your quantity on WhatsApp for the price.</p>
           {anodizingPics.length > 0 && (<><Gallery images={anodizingPics.slice(0, 8)} /><p className="center"><Link className="btn btn-outline" href={`/services/${anodizingSvc ? anodizingSvc.slug : 'aluminium-anodizing-service-lahore'}`}>See All Anodizing Pictures</Link></p></>)}
           <div className="grid">{services.map((x, i) => <Reveal key={x.slug} delay={i * 120}><ServiceCard s={x} /></Reveal>)}</div>
@@ -166,6 +170,7 @@ export default async function Home() {
           <div className="narrow"><LazyAnodizing kind="anodizing" /></div>
           <p className="center"><Link className="btn btn-outline" href={`/services/${anodizingSvc ? anodizingSvc.slug : 'aluminium-anodizing-service-lahore'}`}>Anodizing Services</Link> <Link className="btn btn-outline" href="/services/aluminium-electroplating-service-lahore">Electroplating Services</Link></p>
 
+          </Fold>
           <h2 className="subh">How to Order Aluminium Handles on WhatsApp</h2>
           <div className="steps">
             {orderSteps.map(([t, x], i) => (
@@ -174,7 +179,7 @@ export default async function Home() {
           </div>
           <p className="center"><a className="btn" href={waLink(site.whatsapp, ORDER_MSG)} target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></p>
 
-          <h2 className="subh">Delivery All Over Pakistan</h2>
+          <Fold title="Delivery All Over Pakistan">
           <div className="chips">{TOP_CITIES.map((c) => <Link key={c} className="chip" href={`/aluminium-handles-manufacturer/${slugify(c)}`}>{c}</Link>)}<Link className="chip on" href="/aluminium-handles-manufacturer/pakistan">Manufacturer in Pakistan →</Link><Link className="chip on" href="/delivery-across-pakistan">All cities →</Link></div>
 
           <div id="catalogue" className="formcard">
@@ -182,8 +187,10 @@ export default async function Home() {
             <CatalogueForm whatsapp={site.whatsapp} source="home" />
           </div>
 
-          <h2 className="subh">Aluminium Handles Buying Guides</h2>
+          </Fold>
+          <Fold title="Aluminium Handles Buying Guides">
           <div className="fgrid">{guides.slice(0, 4).map((g, i) => (<Reveal key={g.slug} delay={i * 90} className="fcard"><h3>{g.title}</h3><p className="muted">{g.description}</p><Link className="link" href={`/guides/${g.slug}`}>Read guide →</Link></Reveal>))}</div>
+          </Fold>
         </div>
       </section>
 
@@ -191,6 +198,7 @@ export default async function Home() {
       <Band n="3" title="Trust & Information" sub="Business details, FAQs and everything you can verify" />
       <section id="trust" className="sec sec-tr">
         <div className="container">
+          <Fold title="Business Details You Can Verify and Why Buyers Trust DoorLine Manufacturers">
           <div className="trgrid">
             <Reveal className="tcard">
               <h2>Business Details You Can Verify</h2>
@@ -212,12 +220,14 @@ export default async function Home() {
               <p><Link className="link" href="/privacy-policy">Privacy policy</Link> · <Link className="link" href="/terms">Terms</Link> · <Link className="link" href="/faq">FAQ</Link></p>
             </Reveal>
           </div>
+          </Fold>
 
-          <h2 className="subh">Aluminium Handles & Hardware in Pakistan: What We Offer</h2>
+          <Fold title="Aluminium Handles & Hardware in Pakistan: What We Offer">
           <div className="seogrid">
             {seo.map((b, i) => (<Reveal key={i} as="article" delay={(i % 3) * 80} className="scard"><h3>{b.title}</h3><p className="pre">{linker.render(b.text)}</p></Reveal>))}
           </div>
 
+          </Fold>
           <h2 className="subh">Aluminium Handles & Hardware: Frequently Asked Questions</h2>
           <div className="narrow"><FAQ faqs={homeFaqs} /></div>
           <p className="center"><Link className="btn btn-outline" href="/faq">See All FAQs</Link></p>

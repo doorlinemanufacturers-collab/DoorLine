@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import QuickAnswer from '@/components/QuickAnswer';
+import Fold from '@/components/Fold';
 import RelatedLinks from '@/components/RelatedLinks';
 import { relatedGroups, makeLinker, guideGroups, catsOf } from '@/lib/linkMap';
 import LocationBlock from '@/components/LocationBlock';
@@ -59,7 +60,7 @@ export default async function CityPage({ params }) {
       </section>
       <section className="section alt">
         <div className="container narrow">
-          {p.sections.map((s, i) => (<Reveal key={i} className="seoblock"><h2>{s.h}</h2><p className="pre">{linker.render(s.t)}</p></Reveal>))}
+          {p.sections.map((s, i) => (i < 1 ? <Reveal key={i} className="seoblock"><h2>{s.h}</h2><p className="pre">{linker.render(s.t)}</p></Reveal> : <Fold key={i} title={s.h}><p className="pre">{linker.render(s.t)}</p></Fold>))}
         </div>
       </section>
       <section className="section">
