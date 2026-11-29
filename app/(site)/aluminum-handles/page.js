@@ -2,6 +2,7 @@ import Link from 'next/link';
 import QuickAnswer from '@/components/QuickAnswer';
 import RelatedLinks from '@/components/RelatedLinks';
 import CategoryBar from '@/components/CategoryBar';
+import StoreSide from '@/components/StoreSide';
 import { relatedGroups, makeLinker, guideGroups, catsOf } from '@/lib/linkMap';
 import { getContent } from '@/lib/store';
 import { siteUrl, waLink, jsonLd } from '@/lib/site';
@@ -48,12 +49,17 @@ export default async function AluminumHandles() {
       <section className="section">
         <div className="container">
           <Crumbs items={[{ name: 'Aluminum Handles' }]} />
-          <CategoryBar />
+          <div className="onlymobile"><CategoryBar /></div>
           <h1 className="h1s">Aluminum Handles & Aluminum Door Handles in Pakistan, Lahore</h1>
           <QuickAnswer>Aluminium handles are door, cabinet and window handles made from aluminium. They are light, resist rust and come in anodized and powder coated finishes. DoorLine Manufacturers makes them in Lahore, Pakistan and sells them wholesale across Pakistan at factory rates.</QuickAnswer>
           <Badges items={c.badges} />
           <p className="pre" style={{ maxWidth: 860 }}>Doorline is a manufacturer and hardware dealer of aluminum (aluminium) handles in Pakistan, Lahore. Browse our aluminum door handles, cabinet handles, window locks and hinges, made at our own factory and sold at direct factory rates with no middleman. Anodizing and electroplating services are also available.</p>
-          <ProductSearch products={c.products.map(({ slug, name, model, category, colors, price, image, alt, keywords, desc }) => ({ slug, name, model, category, colors, price, image, alt, keywords, desc: String(desc || '').slice(0, 160) }))} />
+          <div className="store">
+            <StoreSide current="/aluminum-handles" />
+            <div>
+            <ProductSearch products={c.products.map(({ slug, name, model, category, colors, price, image, alt, keywords, desc }) => ({ slug, name, model, category, colors, price, image, alt, keywords, desc: String(desc || '').slice(0, 160) }))} />
+            </div>
+          </div>
           <div className="chips">{cats.map((x) => <Link key={x} className="chip" href={`/collections/${catSlug(x)}`}>Aluminum {x}</Link>)}<Link className="chip" href="/aluminum-hardware">Aluminum Hardware</Link><Link className="chip" href="/services">Anodizing & Electroplating</Link></div>
         </div>
       </section>

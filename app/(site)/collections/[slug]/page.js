@@ -3,6 +3,7 @@ import QuickAnswer from '@/components/QuickAnswer';
 import RelatedLinks from '@/components/RelatedLinks';
 import Fold from '@/components/Fold';
 import CategoryBar from '@/components/CategoryBar';
+import StoreSide from '@/components/StoreSide';
 import { relatedGroups, makeLinker, guideGroups } from '@/lib/linkMap';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/lib/store';
@@ -42,13 +43,16 @@ export default async function Collection({ params }) {
       <section className="section">
         <div className="container">
           <p className="crumb"><Link href="/">Home</Link> / <Link href="/aluminum-handles">Aluminum Handles</Link> / {cat}</p>
-          <CategoryBar />
+          <div className="onlymobile"><CategoryBar /></div>
           <h1 className="h1s">{p.h1}</h1>
           <QuickAnswer>{`${cat} from DoorLine Manufacturers: aluminium ${cat.toLowerCase()} made in Lahore, Pakistan and sold wholesale across Pakistan. Send the model, colour and quantity on WhatsApp to get today's factory rate.`}</QuickAnswer>
           <Badges items={c.badges} />
           <p className="pre" style={{ maxWidth: 820 }}>{p.intro}</p>
           <p className="muted">See also: <Link className="link" href="/aluminum-handles">Aluminum Handles</Link> · <Link className="link" href="/aluminum-hardware">Aluminum Hardware</Link></p>
-          <div className="grid" style={{ marginTop: 24 }}>{list.map((x, i) => <Reveal key={x.slug} delay={(i % 4) * 80}><ProductCard p={x} /></Reveal>)}</div>
+          <div className="store">
+            <StoreSide current={`/collections/${params.slug}`} />
+            <div className="grid" style={{ marginTop: 24 }}>{list.map((x, i) => <Reveal key={x.slug} delay={(i % 4) * 80}><ProductCard p={x} /></Reveal>)}</div>
+          </div>
         </div>
       </section>
       <section className="section alt">
