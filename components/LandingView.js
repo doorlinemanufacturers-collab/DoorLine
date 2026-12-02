@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { getContent } from '@/lib/store';
 import { siteUrl, waLink, jsonLd } from '@/lib/site';
 import { makeLinker, catsOf, relatedGroups } from '@/lib/linkMap';
-import { productAlt } from '@/lib/seo';
 import Crumbs from './Crumbs';
 import QuickAnswer from './QuickAnswer';
 import ProductCard from './ProductCard';
@@ -11,7 +10,6 @@ import LocationBlock from './LocationBlock';
 import RelatedLinks from './RelatedLinks';
 import Fold from './Fold';
 import CategoryBar from './CategoryBar';
-import StoreSide from './StoreSide';
 
 export default async function LandingView({ cfg }) {
   const c = await getContent();
@@ -27,34 +25,26 @@ export default async function LandingView({ cfg }) {
   return (
     <>
       <section className="section">
-        <div className="container">
+        <div className="container narrow">
           <Crumbs items={[{ name: cfg.crumb }]} />
+          <CategoryBar current={cfg.path} />
           <h1 className="h1s">{cfg.h1}</h1>
           <QuickAnswer>{cfg.quick(site)}</QuickAnswer>
-          <div className="onlymobile"><CategoryBar current={cfg.path} /></div>
-          <div className="store">
-            <StoreSide current={cfg.path} />
-            <div>
-              <h2>{cfg.productsH}</h2>
-              {items.length > 0 ? (
-                <div className="grid" style={{ marginTop: 14 }}>{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
-              ) : (
-                <p className="muted">Models for this page are being added. Send your requirement on WhatsApp and we will reply with photos and the rate.</p>
-              )}
-              {cfg.intro.map((t, i) => <p key={i} className="pre" style={{ marginTop: 18 }}>{linker.render(t)}</p>)}
-              <p className="row">
-                <a className="btn" href={waLink(site.whatsapp, cfg.wa)} target="_blank" rel="noopener noreferrer">Get Wholesale Rate on WhatsApp</a>
-                <Link className="btn btn-outline" href="/contact">Contact the Manufacturer</Link>
-              </p>
-              {items.length > 0 && (
-                <Fold title={`All ${cfg.crumb} models`}>
-                  <ul className="ticks">{items.map((p) => <li key={p.slug}><Link className="link" href={`/products/${p.slug}`}>{`${p.name} ${p.model || ''}`.trim()}</Link></li>)}</ul>
-                </Fold>
-              )}
-            </div>
-          </div>
+          {cfg.intro.map((t, i) => <p key={i} className="pre">{linker.render(t)}</p>)}
+          <p className="row">
+            <a className="btn" href={waLink(site.whatsapp, cfg.wa)} target="_blank" rel="noopener noreferrer">Get Wholesale Rate on WhatsApp</a>
+            <Link className="btn btn-outline" href="/contact">Contact the Manufacturer</Link>
+          </p>
         </div>
       </section>
+      {items.length > 0 && (
+        <section className="section alt">
+          <div className="container">
+            <h2>{cfg.productsH}</h2>
+            <div className="grid" style={{ marginTop: 18 }}>{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
+          </div>
+        </section>
+      )}
       <section className="section">
         <div className="container narrow">
           {cfg.sections.map((s, n) => {

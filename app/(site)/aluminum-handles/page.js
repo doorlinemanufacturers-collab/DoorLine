@@ -1,9 +1,5 @@
 import Link from 'next/link';
-import QuickAnswer from '@/components/QuickAnswer';
-import RelatedLinks from '@/components/RelatedLinks';
-import CategoryBar from '@/components/CategoryBar';
-import StoreSide from '@/components/StoreSide';
-import { relatedGroups, makeLinker, guideGroups, catsOf } from '@/lib/linkMap';
+import ExtraSections from '@/components/ExtraSections';
 import { getContent } from '@/lib/store';
 import { siteUrl, waLink, jsonLd } from '@/lib/site';
 import { catSlug } from '@/lib/categories';
@@ -32,15 +28,14 @@ const TYPES = [
 const FAQS = [
   { q: 'What are aluminum handles used for?', a: 'Aluminum handles are used on doors, windows, cabinets, wardrobes and drawers. They are light, do not rust like steel and can be anodized or powder coated in many colours.' },
   { q: 'What are aluminum door handles?', a: 'Aluminum door handles are bar, pull or sliding handles made from aluminium for glass, aluminium and wooden doors. Our door handles come with mounting brackets.' },
-  { q: 'Are you the manufacturer of these aluminum handles?', a: 'Yes. Doorline makes these handles at its own factory in Lahore, Pakistan, so you get direct factory rates with no middleman.' },
+  { q: 'Are you the manufacturer of these aluminum handles?', a: 'Yes. Doorline makes these handles at its own factory in Lahore, so you get direct factory rates with no middleman.' },
   { q: 'What is the price of aluminum handles in Pakistan?', a: 'The price depends on the model, size, finish and quantity. Message us on WhatsApp for today\'s wholesale rate list.' },
   { q: 'Which finishes and colours are available?', a: 'Anodized and powder coated finishes in gold, bronze, brown, silver, white and black. We also provide anodizing and electroplating services.' },
-  { q: 'Do you deliver aluminum handles all over Pakistan?', a: 'Yes. We dispatch from Lahore, Pakistan to all cities by transport and cargo.' },
+  { q: 'Do you deliver aluminum handles all over Pakistan?', a: 'Yes. We dispatch from Lahore to all cities by transport and cargo.' },
 ];
 
 export default async function AluminumHandles() {
   const c = await getContent();
-  const linker = makeLinker('/aluminum-handles', undefined, undefined, catsOf(c.products));
   const cats = [...new Set(c.products.map((p) => p.category).filter(Boolean))];
   const base = siteUrl();
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Aluminum Handles', url: `${base}/aluminum-handles`, description: 'Aluminum handles and aluminum door handles from the manufacturer in Pakistan, Lahore.', mainEntity: { '@type': 'ItemList', itemListElement: c.products.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${base}/products/${x.slug}`, name: `${x.name} ${x.model}` })) } };
@@ -49,17 +44,10 @@ export default async function AluminumHandles() {
       <section className="section">
         <div className="container">
           <Crumbs items={[{ name: 'Aluminum Handles' }]} />
-          <div className="onlymobile"><CategoryBar /></div>
           <h1 className="h1s">Aluminum Handles & Aluminum Door Handles in Pakistan, Lahore</h1>
-          <QuickAnswer>Aluminium handles are door, cabinet and window handles made from aluminium. They are light, resist rust and come in anodized and powder coated finishes. DoorLine Manufacturers makes them in Lahore, Pakistan and sells them wholesale across Pakistan at factory rates.</QuickAnswer>
           <Badges items={c.badges} />
           <p className="pre" style={{ maxWidth: 860 }}>Doorline is a manufacturer and hardware dealer of aluminum (aluminium) handles in Pakistan, Lahore. Browse our aluminum door handles, cabinet handles, window locks and hinges, made at our own factory and sold at direct factory rates with no middleman. Anodizing and electroplating services are also available.</p>
-          <div className="store">
-            <StoreSide current="/aluminum-handles" />
-            <div>
-            <ProductSearch products={c.products.map(({ slug, name, model, category, colors, price, image, alt, keywords, desc }) => ({ slug, name, model, category, colors, price, image, alt, keywords, desc: String(desc || '').slice(0, 160) }))} />
-            </div>
-          </div>
+          <ProductSearch products={c.products.map(({ slug, name, model, category, colors, price, image, alt, keywords, desc }) => ({ slug, name, model, category, colors, price, image, alt, keywords, desc: String(desc || '').slice(0, 160) }))} />
           <div className="chips">{cats.map((x) => <Link key={x} className="chip" href={`/collections/${catSlug(x)}`}>Aluminum {x}</Link>)}<Link className="chip" href="/aluminum-hardware">Aluminum Hardware</Link><Link className="chip" href="/services">Anodizing & Electroplating</Link></div>
         </div>
       </section>
@@ -96,11 +84,11 @@ export default async function AluminumHandles() {
           </div>
           <div>
             <h2>More From Doorline</h2>
-            <div className="chips"><Link className="chip" href="/aluminium-handles-manufacturer/pakistan">Manufacturer in Pakistan</Link><Link className="chip" href="/aluminium-handles-manufacturer/lahore">Manufacturer in Lahore, Pakistan</Link><Link className="chip" href="/guides">Buying Guides</Link><Link className="chip" href="/delivery-across-pakistan">Delivery</Link></div>
+            <div className="chips"><Link className="chip" href="/aluminium-handles-manufacturer/pakistan">Manufacturer in Pakistan</Link><Link className="chip" href="/aluminium-handles-manufacturer/lahore">Manufacturer in Lahore</Link><Link className="chip" href="/guides">Buying Guides</Link><Link className="chip" href="/delivery-across-pakistan">Delivery</Link></div>
           </div>
         </div>
       </section>
-      <RelatedLinks groups={relatedGroups('/aluminum-handles', ['handles','hardware','finishing','manufacturer'])} />
+      <ExtraSections path={'/aluminum-handles'} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
     </>
   );

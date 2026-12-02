@@ -14,13 +14,11 @@ export default function Header({ site, categories, services = [] }) {
     <header className="header">
       <div className="container nav">
         <Link href="/" className="logo" aria-label={`${site.name} - ${site.tagline}`} onClick={close}>
-          <Image src="/images/logo.png" alt="DoorLine Manufacturers logo - aluminium handles manufacturer, anodizing and electroplating Lahore, Pakistan" width={65} height={48} priority style={{ height: 48, width: 'auto' }} />
+          <Image src="/images/logo.png" alt="DoorLine Manufacturers logo - aluminium handles manufacturer, anodizing and electroplating Lahore" width={65} height={48} priority style={{ height: 48, width: 'auto' }} />
         </Link>
         <nav className="desknav" aria-label="Main">
-          <Link href="/glass-door-handles">Glass Door Handles</Link>
-          <Link href="/door-handles">Door Handles</Link>
-          <Link href="/steel-handles">Steel Handles</Link>
-          <Link href="/door-hinges">Door Hinges</Link>
+          <Link href="/aluminum-handles">Aluminum Handles</Link>
+          <Link href="/aluminum-hardware">Aluminum Hardware</Link>
           {services.map((x) => <Link key={x.slug} href={`/services/${x.slug}`}>{/anodiz/i.test(x.title) ? 'Anodizing' : /plating/i.test(x.title) ? 'Electroplating' : x.title}</Link>)}
           <Link href="/guides">Guides</Link>
           <Link href="/contact">Contact Us</Link>
@@ -45,15 +43,16 @@ export default function Header({ site, categories, services = [] }) {
         {sv && (
           <div className="subs">
             <Link href="/services" onClick={close}>All Services</Link>
-            {services.map((x) => <Link key={x.slug} href={`/services/${x.slug}`} onClick={close}>{x.title.replace(/ in Lahore(, Pakistan)?/, '').replace(/ Services?/, '')}</Link>)}
+            {services.map((x) => <Link key={x.slug} href={`/services/${x.slug}`} onClick={close}>{x.title.replace(' in Lahore', '').replace(/ Services?/, '')}</Link>)}
           </div>
         )}
+        <Link href="/aluminum-hardware" onClick={close}>Aluminum Hardware</Link>
         <Link href="/glass-door-handles" onClick={close}>Glass Door Handles</Link>
         <Link href="/door-handles" onClick={close}>Door Handles</Link>
-        <Link href="/door-hinges" onClick={close}>Door Hinges</Link>
         <Link href="/steel-handles" onClick={close}>Steel Handles</Link>
-        <Link href="/aluminum-hardware" onClick={close}>Aluminum Hardware</Link>
-        <Link href="/aluminium-handles-manufacturer/pakistan" onClick={close}>Aluminium Handles Manufacturer in Pakistan</Link>
+        <Link href="/door-hinges" onClick={close}>Door Hinges</Link>
+        <Link href="/wardrobe-handles" onClick={close}>Wardrobe Handles</Link>
+        <Link href="/drawer-handles" onClick={close}>Drawer Handles</Link>
         <Link href="/guides" onClick={close}>Buying Guides</Link>
         <Link href="/blog" onClick={close}>Blog</Link>
         <Link href="/delivery-across-pakistan" onClick={close}>Delivery Across Pakistan</Link>

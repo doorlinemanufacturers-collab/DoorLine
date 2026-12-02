@@ -1,10 +1,5 @@
 import Link from 'next/link';
-import QuickAnswer from '@/components/QuickAnswer';
-import RelatedLinks from '@/components/RelatedLinks';
-import Fold from '@/components/Fold';
-import CategoryBar from '@/components/CategoryBar';
-import StoreSide from '@/components/StoreSide';
-import { relatedGroups, makeLinker, guideGroups } from '@/lib/linkMap';
+import ExtraSections from '@/components/ExtraSections';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/lib/store';
 import { siteUrl, waLink, jsonLd } from '@/lib/site';
@@ -25,7 +20,7 @@ export async function generateMetadata({ params }) {
   const { c, cat } = await find(params.slug);
   if (!cat) return { title: 'Page not found' };
   const p = categoryPage(cat, c.site);
-  return { title: { absolute: p.title }, description: p.description, alternates: { canonical: /hinge/i.test(params.slug) ? '/door-hinges' : `/collections/${params.slug}` }, openGraph: { title: p.title, description: p.description, url: `/collections/${params.slug}`, images: ['/images/logo.png'] } };
+  return { title: { absolute: p.title }, description: p.description, alternates: { canonical: `/collections/${params.slug}` }, openGraph: { title: p.title, description: p.description, url: `/collections/${params.slug}`, images: ['/images/logo.png'] } };
 }
 
 export default async function Collection({ params }) {
@@ -43,21 +38,16 @@ export default async function Collection({ params }) {
       <section className="section">
         <div className="container">
           <p className="crumb"><Link href="/">Home</Link> / <Link href="/aluminum-handles">Aluminum Handles</Link> / {cat}</p>
-          <div className="onlymobile"><CategoryBar /></div>
           <h1 className="h1s">{p.h1}</h1>
-          <QuickAnswer>{`${cat} from DoorLine Manufacturers: aluminium ${cat.toLowerCase()} made in Lahore, Pakistan and sold wholesale across Pakistan. Send the model, colour and quantity on WhatsApp to get today's factory rate.`}</QuickAnswer>
           <Badges items={c.badges} />
           <p className="pre" style={{ maxWidth: 820 }}>{p.intro}</p>
           <p className="muted">See also: <Link className="link" href="/aluminum-handles">Aluminum Handles</Link> · <Link className="link" href="/aluminum-hardware">Aluminum Hardware</Link></p>
-          <div className="store">
-            <StoreSide current={`/collections/${params.slug}`} />
-            <div className="grid" style={{ marginTop: 24 }}>{list.map((x, i) => <Reveal key={x.slug} delay={(i % 4) * 80}><ProductCard p={x} /></Reveal>)}</div>
-          </div>
+          <div className="grid" style={{ marginTop: 24 }}>{list.map((x, i) => <Reveal key={x.slug} delay={(i % 4) * 80}><ProductCard p={x} /></Reveal>)}</div>
         </div>
       </section>
       <section className="section alt">
         <div className="container narrow">
-          {p.sections.map((s, i) => (i < 1 ? <Reveal key={i} className="seoblock"><h2>{s.h}</h2><p className="pre">{s.t}</p></Reveal> : <Fold key={i} title={s.h}><p className="pre">{s.t}</p></Fold>))}
+          {p.sections.map((s, i) => (<Reveal key={i} className="seoblock"><h2>{s.h}</h2><p className="pre">{s.t}</p></Reveal>))}
           <h2>Frequently Asked Questions</h2>
           <FAQ faqs={p.faqs} />
         </div>
@@ -65,7 +55,7 @@ export default async function Collection({ params }) {
       <section className="section">
         <div className="container contactgrid">
           <div>
-            <h2>Order From Our Factory in Lahore, Pakistan</h2>
+            <h2>Order From Our Lahore Factory</h2>
             <address><ContactLines site={c.site} /></address>
             <p><a className="btn" href={waLink(c.site.whatsapp, `Hello, I need wholesale rates for aluminum ${cat.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer">Get Wholesale Rates on WhatsApp</a></p>
           </div>
@@ -75,7 +65,7 @@ export default async function Collection({ params }) {
           </div>
         </div>
       </section>
-      <RelatedLinks groups={relatedGroups(`/collections/${params.slug}`, ['handles','hardware','finishing','manufacturer'], cats)} />
+      <ExtraSections path={`/collections/${params.slug}`} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
     </>
   );

@@ -1,7 +1,5 @@
 import Link from 'next/link';
-import QuickAnswer from '@/components/QuickAnswer';
-import RelatedLinks from '@/components/RelatedLinks';
-import { relatedGroups, makeLinker, guideGroups, catsOf } from '@/lib/linkMap';
+import ExtraSections from '@/components/ExtraSections';
 import { getContent } from '@/lib/store';
 import { siteUrl, waLink, jsonLd } from '@/lib/site';
 import { catSlug } from '@/lib/categories';
@@ -31,8 +29,8 @@ const BLOCKS = [
 ];
 const FAQS = [
   { q: 'What aluminum hardware do you supply?', a: 'We supply aluminum door handles, cabinet handles, hinges, window locks and handle fittings, in anodized and powder coated finishes.' },
-  { q: 'Are you a wholesaler or a manufacturer of aluminum hardware?', a: 'Both. Doorline manufactures in Lahore, Pakistan and sells wholesale, so prices are direct factory rates.' },
-  { q: 'Do you deliver aluminum hardware all over Pakistan?', a: 'Yes. We dispatch from Lahore, Pakistan to all major cities by transport and cargo.' },
+  { q: 'Are you a wholesaler or a manufacturer of aluminum hardware?', a: 'Both. Doorline manufactures in Lahore and sells wholesale, so prices are direct factory rates.' },
+  { q: 'Do you deliver aluminum hardware all over Pakistan?', a: 'Yes. We dispatch from Lahore to all major cities by transport and cargo.' },
   { q: 'Can I get aluminum hardware in custom colours or finishes?', a: 'Yes. We offer gold, bronze, brown, silver, white and black, and we provide anodizing and electroplating for custom finish requirements.' },
   { q: 'What is the price of aluminum hardware in Pakistan?', a: 'The price depends on the item, size, finish and quantity. Message us on WhatsApp for today\'s wholesale rate list.' },
   { q: 'Do you sell aluminum hardware only in bulk?', a: 'We focus on wholesale orders for hardware shops, fabricators and contractors. Contact us with your requirement and we will advise the minimum quantity.' },
@@ -40,7 +38,6 @@ const FAQS = [
 
 export default async function Hardware() {
   const c = await getContent();
-  const linker = makeLinker('/aluminum-hardware', undefined, undefined, catsOf(c.products));
   const base = siteUrl();
   const cats = [...new Set(c.products.map((p) => p.category).filter(Boolean))];
   const order = ['Hinges', 'Window Locks', 'Fittings', 'Door Handles', 'Cabinet Handles'];
@@ -52,7 +49,6 @@ export default async function Hardware() {
         <div className="container">
           <Crumbs items={[{ name: 'Aluminum Hardware' }]} />
           <h1 className="h1s">Aluminum Hardware Dealer & Manufacturer in Pakistan, Lahore</h1>
-          <QuickAnswer>Aluminium hardware means aluminium handles, hinges, window locks and fittings used on doors, windows and cabinets. DoorLine Manufacturers makes aluminium hardware in Lahore, Pakistan and supplies it wholesale to shops, fabricators and contractors across Pakistan.</QuickAnswer>
           <Badges items={c.badges} />
           <p className="pre" style={{ maxWidth: 860 }}>Doorline is a professional manufacturer and wholesaler of aluminum hardware in Lahore, Pakistan: aluminum handles, hinges, window locks and fittings for doors, windows and cabinets. Buy at direct factory rates with no middleman, with anodizing and electroplating services available.</p>
           <div className="chips">{sorted.map((x) => <Link key={x} className="chip" href={`/collections/${catSlug(x)}`}>Aluminum {x}</Link>)}<Link className="chip" href="/aluminum-handles">Aluminum Handles</Link></div>
@@ -69,7 +65,7 @@ export default async function Hardware() {
       ))}
       <section className="section">
         <div className="container narrow">
-          {BLOCKS.map((b) => (<Reveal key={b.h} className="seoblock"><h2>{b.h}</h2><p className="pre">{linker.render(b.t)}</p></Reveal>))}
+          {BLOCKS.map((b) => (<Reveal key={b.h} className="seoblock"><h2>{b.h}</h2><p className="pre">{b.t}</p></Reveal>))}
           <h2>Aluminum Hardware FAQ</h2>
           <FAQ faqs={FAQS} />
         </div>
@@ -84,7 +80,7 @@ export default async function Hardware() {
           <PopularSearches items={c.popular} />
         </div>
       </section>
-      <RelatedLinks groups={relatedGroups('/aluminum-hardware', ['hardware','handles','finishing','manufacturer'])} />
+      <ExtraSections path={'/aluminum-hardware'} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
     </>
   );

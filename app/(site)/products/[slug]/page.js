@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import RelatedLinks from '@/components/RelatedLinks';
-import { relatedGroups, makeLinker, guideGroups } from '@/lib/linkMap';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getContent } from '@/lib/store';
 import { siteUrl, waLink, jsonLd } from '@/lib/site';
@@ -40,7 +38,7 @@ export default async function ProductPage({ params }) {
   const base = siteUrl();
   const img = p.image.startsWith('http') ? p.image : `${base}${p.image}`;
   const same = c.products.filter((x) => x.slug !== p.slug && x.category === p.category);
-  const related = [...same, ...c.products.filter((x) => x.slug !== p.slug && x.category !== p.category)].slice(0, 6);
+  const related = [...same, ...c.products.filter((x) => x.slug !== p.slug && x.category !== p.category)].slice(0, 4);
   const colorList = String(p.colors || '').split(',').map((x) => x.trim()).filter(Boolean);
   const gmap = { 'Door Handles': ['how-to-choose-aluminium-door-handle-size', 'types-of-aluminium-handles-and-where-to-use-them'], 'Cabinet Handles': ['aluminium-cabinet-handle-hole-spacing-guide', 'types-of-aluminium-handles-and-where-to-use-them'], 'Window Locks': ['types-of-aluminium-handles-and-where-to-use-them'], Hinges: ['types-of-aluminium-handles-and-where-to-use-them'] };
   const relGuides = (c.guides || []).filter((g) => [...(gmap[p.category] || []), 'anodized-vs-powder-coated-aluminium-handles'].includes(g.slug));
@@ -53,10 +51,9 @@ export default async function ProductPage({ params }) {
       : { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${base}/products/${p.slug}#webpage`, url: `${base}/products/${p.slug}`, name: seo.title, description: seo.description, primaryImageOfPage: { '@type': 'ImageObject', url: img }, about: { '@type': 'Thing', name: `${p.name} ${p.model}`, description: seo.body[0], image: img }, publisher: org }
   ];
   return (
-    <>
     <section className="section">
       <div className="container">
-        <Crumbs items={[/glass/i.test(`${p.name} ${p.slug}`) ? { name: 'Glass Door Handles', href: '/glass-door-handles' } : /steel|stainless/i.test(`${p.name} ${p.slug}`) ? { name: 'Steel Handles', href: '/steel-handles' } : { name: 'Aluminum Handles', href: '/aluminum-handles' }, { name: p.category, href: `/collections/${catSlug(p.category)}` }, { name: p.name }]} />
+        <Crumbs items={[{ name: 'Aluminum Handles', href: '/aluminum-handles' }, { name: p.category, href: `/collections/${catSlug(p.category)}` }, { name: p.name }]} />
         <div className="pgrid">
           <Reveal eager><ProductImage src={p.image} alt={productAlt(p)} priority sizes="(max-width: 900px) 100vw, 50vw" /></Reveal>
           <Reveal eager>
@@ -95,7 +92,5 @@ export default async function ProductPage({ params }) {
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
     </section>
-    <RelatedLinks groups={relatedGroups(`/products/${p.slug}`, ['handles','hardware','finishing','manufacturer'])} />
-    </>
   );
 }
