@@ -15,7 +15,7 @@ export async function POST(req) {
   try {
     const form = await req.formData();
     const file = form.get('file');
-    if (!file || !file.type?.startsWith('image/')) return NextResponse.json({ error: 'Please upload an image file' }, { status: 400 });
+    if (!file || !['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'].includes(file.type)) return NextResponse.json({ error: 'Please upload a JPG, PNG, WebP, GIF or AVIF image' }, { status: 400 });
     if (file.size > 4 * 1024 * 1024) return NextResponse.json({ error: 'Image must be smaller than 4MB' }, { status: 400 });
 
     const token = blobToken();

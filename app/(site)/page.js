@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import ExtraSections from '@/components/ExtraSections';
 import Link from 'next/link';
 import { getContent } from '@/lib/store';
 import { waLink, slugify } from '@/lib/site';
@@ -20,8 +21,8 @@ const WHY_ICON = ['🏭', '🎨', '🚚', '✨', '✅', '⭐'];
 
 export async function generateMetadata() {
   const { site } = await getContent();
-  const title = 'Aluminum Handles Manufacturer & Hardware Dealer | Pakistan, Lahore';
-  const description = `Aluminum handles manufacturer & hardware dealer in Pakistan, Lahore. Anodizing and electroplating. Call ${site.phone} for factory price.`.slice(0, 155);
+  const title = 'Aluminum Handles Manufacturer & Hardware | All Pakistan';
+  const description = `Aluminum handles manufacturer and hardware supplier with all Pakistan delivery. Anodizing and electroplating. Call ${site.phone} for factory price.`.slice(0, 155);
   return {
     title: { absolute: title }, description,
     alternates: { canonical: '/' },
@@ -190,6 +191,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <ExtraSections path={'/'} />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ExtraSections from '@/components/ExtraSections';
 import { getContent } from '@/lib/store';
 import { slugify, waLink } from '@/lib/site';
 import { TOP_CITIES } from '@/lib/cities';
@@ -14,6 +15,7 @@ export default async function Delivery() {
   const { site, cities } = await getContent();
   const list = cities.map((c) => c.trim()).filter(Boolean);
   return (
+    <>
     <section className="section">
       <div className="container">
         <h1 className="h1s">Aluminium Handles Supplier & Delivery Across Pakistan</h1>
@@ -35,5 +37,7 @@ export default async function Delivery() {
         </p>
       </div>
     </section>
+    <ExtraSections path={'/delivery-across-pakistan'} />
+    </>
   );
 }

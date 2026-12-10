@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ExtraSections from '@/components/ExtraSections';
 import { getContent } from '@/lib/store';
 
 
@@ -48,6 +49,7 @@ export default async function About() {
           <p style={{ marginTop: 28 }}><Link className="btn" href="/contact">Contact Us</Link></p>
         </div>
       </section>
+      <ExtraSections path={'/about'} />
     </>
   );
 }

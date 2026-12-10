@@ -12,10 +12,10 @@ import Badges from '@/components/Badges';
 import Crumbs from '@/components/Crumbs';
 
 export const metadata = {
-  title: { absolute: 'Aluminum Handles & Aluminum Door Handles | Pakistan, Lahore' },
-  description: 'Aluminum handles and aluminum door handles from the manufacturer in Pakistan, Lahore. Direct factory rates, no middleman. Call for price.',
+  title: { absolute: 'Aluminum Handles & Aluminum Door Handles | All Pakistan' },
+  description: 'Aluminum handles and aluminum door handles direct from the manufacturer, delivered all over Pakistan. Factory rates, no middleman. Call for price.',
   alternates: { canonical: '/aluminum-handles' },
-  openGraph: { title: 'Aluminum Handles & Aluminum Door Handles | Pakistan, Lahore', url: '/aluminum-handles', images: ['/images/og-default.jpg'] },
+  openGraph: { title: 'Aluminum Handles & Aluminum Door Handles | All Pakistan', url: '/aluminum-handles', images: ['/images/og-default.jpg'] },
 };
 
 const TYPES = [

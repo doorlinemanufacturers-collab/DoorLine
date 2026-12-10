@@ -13,8 +13,8 @@ import Crumbs from '@/components/Crumbs';
 
 export async function generateMetadata() {
   const { site } = await getContent();
-  const description = `Aluminum hardware: handles, hinges, window locks and fittings. Wholesaler & Manufacturer in Pakistan and Lahore. Call ${site.phone} for factory price.`.slice(0, 155);
-  const title = 'Aluminum Hardware Dealer & Manufacturer | Pakistan, Lahore';
+  const description = `Aluminum hardware: handles, hinges, window locks and fittings from the manufacturer, delivered all over Pakistan. Call ${site.phone} for factory price.`.slice(0, 155);
+  const title = 'Aluminum Hardware Dealer & Manufacturer | All Pakistan';
   return {
     title: { absolute: title }, description,
     alternates: { canonical: '/aluminum-hardware' },

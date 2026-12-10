@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   const { g } = await find(params.slug);
   if (!g) return { title: 'Guide not found' };
   const tt = [g.metaTitle, `${g.title} | Pakistan`, g.title].find((x) => x && x.length <= 60) || g.title.slice(0, 60).replace(/\s+\S*$/, '');
-  return { title: { absolute: tt }, description: g.description, alternates: { canonical: `/guides/${g.slug}` }, openGraph: { title: g.title, description: g.description, url: `/guides/${g.slug}`, type: 'article', images: ['/images/logo.png'] } };
+  return { title: { absolute: tt }, description: (g.description && g.description.length < 130 ? `${g.description} Practical advice from the manufacturer in Pakistan.` : g.description || '').slice(0, 160), alternates: { canonical: `/guides/${g.slug}` }, openGraph: { title: g.title, description: g.description, url: `/guides/${g.slug}`, type: 'article', images: ['/images/logo.png'] } };
 }
 
 export default async function Guide({ params }) {

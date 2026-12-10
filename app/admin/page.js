@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { confirmDialog } from '@/lib/dialog';
 import Image from 'next/image';
 
 const slugify = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -64,7 +65,7 @@ export default function Admin() {
     setC({ ...c, products: [{ id: `new-${Date.now()}`, slug: '', model: `DL-${500 + n}`, name: 'New Aluminium Handle', category: 'Door Handles', image: '', alt: '', desc: '', size: '', finish: '', colors: '' }, ...c.products] });
     setOpen(0);
   };
-  const delProd = (i) => { if (confirm('Delete this product?')) setC({ ...c, products: c.products.filter((_, x) => x !== i) }); };
+  const delProd = async (i) => { if (await confirmDialog('Delete this product?', { ok: 'Yes, delete' })) setC({ ...c, products: c.products.filter((_, x) => x !== i) }); };
   const finalize = (p) => {
     const slug = p.slug ? slugify(p.slug) : slugify(p.name);
     const old = new Set(p.oldSlugs || []);
@@ -118,7 +119,7 @@ export default function Admin() {
   };
 
   const applyLatest = async () => {
-    if (!confirm('Replace the website texts (SEO blocks, FAQs, guides, services text, cities, badges, Why Us, hero heading) with the latest version? Products, contact info and images stay as they are.')) return;
+    if (!(await confirmDialog('Replace the website texts (SEO blocks, FAQs, guides, services text, cities, badges, Why Us, hero heading) with the latest version? Products, contact info and images stay as they are.', { ok: 'Yes, replace', danger: false }))) return;
     const r = await fetch('/api/admin/defaults');
     const j = await r.json();
     const d = j.defaults;
@@ -260,7 +261,7 @@ export default function Admin() {
                   <p className="muted" style={{ marginTop: 10 }}><strong>SEO check:</strong></p>
                   <ul className="ticks">{blogChecks(b).map(([ok, t]) => <li key={t}>{ok ? '✅' : '⚠️'} {t}</li>)}</ul>
                   <p style={{ marginTop: 10 }}>{b.slug && <a href={`/blog/${b.slug}`} target="_blank" rel="noopener noreferrer">View live page</a>}</p>
-                  <p style={{ marginTop: 10 }}><button className="btn btn-sm danger" onClick={() => { if (confirm('Delete this blog post?')) setC({ ...c, blogs: c.blogs.filter((_, z) => z !== i) }); }}>Delete Blog Post</button></p>
+                  <p style={{ marginTop: 10 }}><button className="btn btn-sm danger" onClick={async () => { if (await confirmDialog('Delete this blog post?', { ok: 'Yes, delete' })) setC({ ...c, blogs: c.blogs.filter((_, z) => z !== i) }); }}>Delete Blog Post</button></p>
                 </>
               )}
             </div>
@@ -281,7 +282,7 @@ export default function Admin() {
                   <Field label="URL slug (leave empty to generate automatically)" value={g.slug} onChange={(v) => up(['guides', i, 'slug'], v)} />
                   <Field label="Short description (Google description, max 158 characters)" area value={g.description} onChange={(v) => up(['guides', i, 'description'], v)} />
                   <Field label="Article text" area rows={14} value={g.body} onChange={(v) => up(['guides', i, 'body'], v)} />
-                  <p style={{ marginTop: 10 }}><button className="btn btn-sm danger" onClick={() => { if (confirm('Delete this guide?')) setC({ ...c, guides: c.guides.filter((_, z) => z !== i), deleted: [...(c.deleted || []), g.slug] }); }}>Delete Guide</button></p>
+                  <p style={{ marginTop: 10 }}><button className="btn btn-sm danger" onClick={async () => { if (await confirmDialog('Delete this guide?', { ok: 'Yes, delete' })) setC({ ...c, guides: c.guides.filter((_, z) => z !== i), deleted: [...(c.deleted || []), g.slug] }); }}>Delete Guide</button></p>
                 </>
               )}
             </div>
@@ -388,7 +389,7 @@ export default function Admin() {
                       <button className="btn btn-sm danger" style={{ marginTop: 6 }} onClick={() => up(['services', i, 'faqs'], x.faqs.filter((_, z) => z !== k))}>Delete FAQ</button>
                     </div>
                   ))}
-                  <p style={{ marginTop: 10 }}><button className="btn btn-sm" onClick={() => up(['services', i, 'faqs'], [...(x.faqs || []), { q: '', a: '' }])}>+ Add FAQ</button> <button className="btn btn-sm danger" onClick={() => { if (confirm('Delete this service?')) setC({ ...c, services: c.services.filter((_, z) => z !== i), deleted: [...(c.deleted || []), x.slug] }); }}>Delete Service</button></p>
+                  <p style={{ marginTop: 10 }}><button className="btn btn-sm" onClick={() => up(['services', i, 'faqs'], [...(x.faqs || []), { q: '', a: '' }])}>+ Add FAQ</button> <button className="btn btn-sm danger" onClick={async () => { if (await confirmDialog('Delete this service?', { ok: 'Yes, delete' })) setC({ ...c, services: c.services.filter((_, z) => z !== i), deleted: [...(c.deleted || []), x.slug] }); }}>Delete Service</button></p>
                 </>
               )}
             </div>

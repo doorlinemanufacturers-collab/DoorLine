@@ -231,3 +231,22 @@ address{font-style:normal;margin-bottom:16px}
 .catbar{margin:6px 0 18px}
 .catbar .chips{display:flex;gap:8px;flex-wrap:wrap}
 .catbar .chip.on{background:var(--brand,#c8a24a);color:#111;border-color:transparent}
+
+/* comparison tables */
+.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px}
+.cmp th,.cmp td{border:1px solid rgba(128,128,128,.3);padding:8px 10px;text-align:left;font-size:.92rem;vertical-align:top}
+.cmp thead th{background:rgba(200,162,74,.18)}
+.cmp tbody th{font-weight:700;white-space:nowrap}
+
+/* website popup (replaces the browser confirm box) */
+.dlg-back{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99999;animation:dlgfade .15s ease}
+.dlg{background:#fff;color:#111;max-width:420px;width:100%;border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg h3{margin:0 0 8px;font-size:1.1rem}
+.dlg p{margin:0 0 18px;line-height:1.5;color:#333;white-space:pre-line}
+.dlgrow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.dlgbtn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.dlgcancel{background:#ececec;color:#111}
+.dlgok{background:var(--brand,#c8a24a);color:#111}
+.dlgok.danger{background:#d33;color:#fff}
+.dlgbtn:focus-visible{outline:3px solid #2684ff;outline-offset:2px}
+@keyframes dlgfade{from{opacity:0}to{opacity:1}}

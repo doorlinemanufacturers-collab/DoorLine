@@ -18,9 +18,14 @@ async function find(slug) { const c = await getContent(); return { c, s: c.servi
 export async function generateMetadata({ params }) {
   const { c, s } = await find(params.slug);
   if (!s) return { title: 'Service not found' };
-  const description = `${s.short} Call ${c.site.phone} for price. Direct factory rates, bulk orders across Pakistan.`.slice(0, 155);
+  const kind = /anodiz/i.test(s.title) ? 'anod' : /plating/i.test(s.title) ? 'plat' : '';
+  const description = kind === 'anod'
+    ? `Aluminium anodizing services for all Pakistan: gold, bronze, brown, silver and black. Send parts from any city. Call ${c.site.phone} for the price.`.slice(0, 155)
+    : kind === 'plat'
+      ? `Electroplating job work for aluminium parts and hardware, with all Pakistan service. Send a photo on WhatsApp ${c.site.whatsappDisplay || c.site.whatsapp} for the price.`.slice(0, 155)
+      : `${s.short} Call ${c.site.phone} for price. Direct factory rates, bulk orders across Pakistan.`.slice(0, 155);
   return {
-    title: { absolute: s.metaTitle || `${s.title} | Doorline` }, description,
+    title: { absolute: kind === 'anod' ? 'Anodizing Services in Pakistan | Send Parts From Any City' : kind === 'plat' ? 'Electroplating Services in Pakistan | Get Price on WhatsApp' : (s.metaTitle || `${s.title} | Doorline`) }, description,
     alternates: { canonical: `/services/${s.slug}` },
     openGraph: { title: s.title, description, url: `/services/${s.slug}`, images: [s.image || '/images/logo.png'] },
   };
