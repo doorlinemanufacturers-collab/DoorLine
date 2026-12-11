@@ -16,6 +16,7 @@ export const metadata = {
   twitter: { card: 'summary_large_image', images: ['/images/og-default.jpg'] },
   other: {
   "business-profile-verification": "apZzIk9f52jve8Fb8SQX1Q7BolcWxDOASQACyXvY34c",
+  },
 };
 export default async function RootLayout({ children }) {
   const { site, products } = await getContent();
