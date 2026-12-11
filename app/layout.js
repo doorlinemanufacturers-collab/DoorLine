@@ -14,8 +14,9 @@ export const metadata = {
   openGraph: { type: 'website', siteName: 'DoorLine Manufacturers', locale: 'en_PK', images: ['/images/og-default.jpg'] },
   robots: { index: true, follow: true },
   twitter: { card: 'summary_large_image', images: ['/images/og-default.jpg'] },
+  other: {
+  "business-profile-verification": "apZzIk9f52jve8Fb8SQX1Q7BolcWxDOASQACyXvY34c",
 };
-
 export default async function RootLayout({ children }) {
   const { site, products } = await getContent();
   const sameAs = [site.facebook, site.instagram, site.youtube, site.googleBusiness].filter(Boolean);
