@@ -55,6 +55,10 @@ export default function Header({ site, categories, services = [] }) {
         <Link href="/drawer-handles" onClick={close}>Drawer Handles</Link>
         <Link href="/guides" onClick={close}>Buying Guides</Link>
         <Link href="/blog" onClick={close}>Blog</Link>
+        <Link href="/aluminum-handles-supplier-pakistan" onClick={close}>Aluminum Handles Supplier in Pakistan</Link>
+        <Link href="/anodizing-in-lahore" onClick={close}>Anodizing in Lahore, Pakistan</Link>
+        <Link href="/anodizing-in-pakistan" onClick={close}>Anodizing in Pakistan</Link>
+        <Link href="/aluminium-anodizing-process-and-colours" onClick={close}>Aluminium Anodizing Explained</Link>
         <Link href="/delivery-across-pakistan" onClick={close}>Delivery Across Pakistan</Link>
         <Link href="/about" onClick={close}>About Us</Link>
         <Link href="/faq" onClick={close}>FAQ - Wholesale Buyers</Link>
