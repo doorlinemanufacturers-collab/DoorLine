@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ExtraSections from '@/components/ExtraSections';
+import { QUICK } from '@/lib/extra';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/lib/store';
 import { siteUrl, waLink, jsonLd } from '@/lib/site';
@@ -27,6 +28,7 @@ export default async function Guide({ params }) {
       <div className="container narrow">
         <Crumbs items={[{ name: 'Guides', href: '/guides' }, { name: g.title }]} />
         <h1 className="h1s">{g.title}</h1>
+        {QUICK[`/guides/${g.slug}`] && <div className="qa" role="note"><p>{QUICK[`/guides/${g.slug}`]}</p></div>}
         <p className="muted" style={{ marginBottom: 18 }}>By {c.site.name}, aluminium handles manufacturer in Lahore</p>
         {String(g.body || '').split(/\n\s*\n/).map((blk, i) => (blk.startsWith('## ') ? <h2 key={i} style={{ marginTop: 24 }}>{blk.slice(3)}</h2> : <p key={i} className="pre">{blk}</p>))}
         <div className="box" style={{ marginTop: 30 }}>
